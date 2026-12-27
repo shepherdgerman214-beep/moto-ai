@@ -1,0 +1,1 @@
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!='GET'||!r.url.startsWith(location.origin))return;e.respondWith(fetch(r).then(s=>{const c=s.clone();caches.open('moto').then(k=>k.put(r,c));return s}).catch(()=>caches.match(r)))});
